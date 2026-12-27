@@ -1,0 +1,28 @@
+.contact-page{min-height:100svh;background:radial-gradient(ellipse at 15% 36%,#8344fc20,transparent 47%),radial-gradient(ellipse at 91% 70%,#7051ee15,transparent 48%)}
+.contact-nav,.contact-nav a,.contact-intro a,.field label,.field-note{display:flex;align-items:center;gap:10px}
+.contact-nav,.field-note{justify-content:space-between}
+.contact-nav{padding:24px 0;font-weight:650}
+.contact-nav svg,.contact-intro a{color:var(--violet)}
+.contact-main{display:grid;align-items:center;gap:34px;padding-block:32px 110px}
+.contact-intro{max-width:30rem}
+.contact-intro h1{white-space:normal;font-size:clamp(2.65rem,5.8vw,6rem);margin:14px 0 20px}
+.contact-intro a{margin-top:20px;font-size:clamp(.85rem,3.9vw,1.06rem);font-weight:650;overflow-wrap:anywhere;width:fit-content}
+.mail-art{display:grid;place-items:center;width:85px;height:74px;margin-bottom:32px;background:linear-gradient(135deg,#ab7bff,#5727c0);color:white;border-radius:21px;transform:perspective(380px) rotateY(21deg) rotateZ(-10deg);box-shadow:inset 2px 2px 4px #ffffff73,5px 6px #432184,6px 7px #bb88ff,0 15px 40px #793cff42;animation:drift 5s ease-in-out infinite}
+.contact-card{min-width:0;background:var(--panel);border:1px solid #9a6aff4d;border-radius:24px;padding:clamp(18px,3vw,38px);box-shadow:0 22px 80px #28124a22;animation:appear .4s ease-out}
+.field label{min-height:24px;font-weight:650;font-size:.93rem;margin-bottom:6px}
+.field input,.field textarea{display:block;width:100%;font:inherit;font-size:1rem;line-height:1.45;background:var(--bg);color:var(--ink);border:1px solid #9386af66;border-radius:11px;padding:12px 14px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.field :is(input,textarea):focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 4px var(--wash)}
+.field-note{min-height:27px;font-size:.78rem;color:var(--body)}
+.field-note small{font-size:inherit}
+.field-note span:not(:empty),.field svg,.send-error{animation:appear .22s ease-out}
+.invalid input,.invalid textarea{border-color:#e7617d}
+.invalid .field-note span,.send-error{color:#ff93aa}
+[data-theme=light] :is(.invalid .field-note span,.send-error){color:#a31b40}
+.valid svg,.thanks svg{color:#20b784}
+.contact-card .btn{width:100%;font-size:1rem;margin-top:5px}
+.contact-card .btn:disabled{cursor:wait;opacity:.8}
+.send-error{margin-top:20px;font-size:.91rem}
+.send-error a{color:var(--violet);text-decoration:underline}
+.spin{animation:revolve .8s linear infinite}
+.thanks p{margin-bottom:20px}
+@media(min-width:850px){.contact-main{grid-template-columns:1fr 1.12fr;gap:7%;max-width:1160px;min-height:calc(100svh - 96px)}}

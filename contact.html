@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080711" />
+    <meta name="description" content="Explore Kevin Shehan’s work in IT and network administration, software development and ICT education in Sri Lanka."/>
+    <link rel="icon" type="image/svg+xml" href="/ks.svg"/>
+    <title>Contact Kevin Shehan</title>
+    <script>
+      // Apply saved colours before the browser's first paint.
+      try {
+        if(localStorage.getItem('ks-theme')==='light'){
+          document.documentElement.dataset.theme='light'
+          document.querySelector('meta[name="theme-color"]').content='#f9f8ff'
+        }
+      } catch {}
+      if((location.hash && location.hash!=="#home") || matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.dataset.skipIntro='true'
+    </script>
+    <style>
+      :root{--bg:#080711;--ink:#f9f8ff;--boot-line:#ad81ff;--boot-cold:#89e2ff;--halo:#6d25d741}
+      :root[data-theme=light]{--bg:#f9f8ff;--ink:#17132c;--boot-line:#7131d8;--boot-cold:#2664c6;--halo:#b398fb5e}
+      body{margin:0;background:var(--bg);color:var(--ink)}
+      #boot{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;justify-items:center;cursor:default;
+        background:radial-gradient(ellipse min(88vw,500px) min(72vh,395px) at 50% 46%,var(--halo),transparent),var(--bg);
+        transition:opacity .38s ease,visibility .38s;animation:releaseBoot .3s 2.45s forwards}
+      #boot.done{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+      [data-skip-intro] #boot{display:none}
+      #boot svg{width:min(116vw,730px,157svh);height:auto;overflow:visible;transform:scale(1);transition:transform .4s ease-in}
+      #boot.done svg{transform:scale(1.17)}
+      #boot .trace{stroke:var(--boot-line);stroke-linejoin:round;stroke-linecap:round;stroke-width:1.5;fill:none}
+      #boot .signal{stroke:var(--boot-cold);stroke-width:2.2;stroke-dasharray:16 100;stroke-dashoffset:16;animation:connectKS 1s ease-in-out infinite;filter:drop-shadow(0 0 5px var(--boot-line))}
+      #boot .core{animation:engageKS .86s cubic-bezier(.25,.87,.32,1) both;transform-origin:360px 122px}
+      #boot .glint{animation:glintKS 1.35s ease-in-out infinite}
+      #boot .glow{filter:drop-shadow(0 0 7px #a874ff)}
+      #boot .boot-name{font:650 clamp(14px,3.5vw,17px)/1.4 system-ui;letter-spacing:.31em;text-transform:uppercase;padding-left:.31em;margin-top:6px}
+      #boot .meter{width:146px;height:4px;border-radius:2px;margin-top:18px;overflow:hidden;background:var(--halo);mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 10px)}
+      #boot .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--boot-line),var(--boot-cold));animation:connectMeter 1.14s cubic-bezier(.36,.1,.26,1) both}
+      @keyframes connectMeter{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+      @keyframes engageKS{from{transform:translateY(-36px) scale(.78);opacity:0}65%{transform:translateY(5px) scale(1.02);opacity:1}to{transform:none}}
+      @keyframes glintKS{from{transform:translateX(-170px)}to{transform:translateX(170px)}}
+      @keyframes connectKS{to{stroke-dashoffset:-100}}
+      @keyframes releaseBoot{to{opacity:0;visibility:hidden;pointer-events:none}}
+      @media(prefers-reduced-motion:reduce){#boot{display:none}}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Please enable JavaScript to open Kevin’s interactive portfolio.</noscript>
+    <script type="module" src="/src/contact.jsx"></script>
+  </body>
+</html>

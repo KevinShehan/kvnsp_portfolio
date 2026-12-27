@@ -1,0 +1,17 @@
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {home:"index.html",contact:"contact.html"},
+      output: {
+        // Both modules stay outside the initial React bundle.
+        manualChunks(id) {
+          if (id.endsWith('/three/build/three.core.js')) return 'three-core'
+          if (id.endsWith('/three/build/three.module.js')) return 'three-webgl'
+        }
+      }
+    }
+  }
+})
+

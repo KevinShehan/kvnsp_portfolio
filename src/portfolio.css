@@ -1,0 +1,107 @@
+/* Personal profile, colour themes and tools */
+:root{color-scheme:dark;--surface:#151224;--panel:#110e20;--violet:#b888ff;--wash:#9368f314;--body:#bbb8cf;--focus:#d4b5ff}
+body{background:var(--bg);color:var(--ink)}
+.theme-toggle{display:flex;position:relative;align-items:center;justify-content:space-around;border-radius:30px;border:1px solid #bc9bf45c;background:#9d7ade13;isolation:isolate}
+.knob{position:absolute;left:3px;z-index:-1;border-radius:50%;background:linear-gradient(135deg,#ae76ff,#713adf);box-shadow:0 2px 9px #7047b970;transition:transform .25s}
+.theme-toggle svg{width:16px;height:16px;stroke-width:2.25;color:#bfb4d6}
+.theme-toggle[aria-checked=true] svg:last-child,.theme-toggle[aria-checked=false] svg:first-of-type{color:white}
+.theme-toggle:hover{border-color:var(--violet)}
+.btn.primary{color:#fff}
+a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible{outline-color:var(--focus)}
+
+/* A circular photo aperture surrounded by a slowly rotating instrument dial. */
+.portrait-stage{aspect-ratio:1;position:relative;isolation:isolate;flex:none}
+.aura{position:absolute;inset:-13%;pointer-events:none;background:radial-gradient(circle closest-side,#7a49ff55 48%,#741aff30 75%,transparent 100%)}
+.satellite{position:absolute;inset:0;color:#b588ff;animation:revolve 110s linear infinite;pointer-events:none;opacity:.84}
+.satellite svg{width:100%;height:100%}
+@keyframes revolve{to{transform:rotate(360deg)}}
+.portrait-edge{position:absolute;inset:6.6%;border-radius:50%;background:conic-gradient(from 5deg,#a271fc,#9753ff55,#ceaaff 30%,#7241ff,#d6bbff 70%,#8a6af884,#a271fc);box-shadow:0 0 40px #9229ff42,0 10px 40px #17033055}
+.photo{width:100%;height:100%;position:relative;border-radius:50%;overflow:hidden;background:var(--surface)}
+.photo img{position:absolute;width:135%;height:auto;left:-14%;top:-14%;display:block}
+.photo:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 42%,#16063230 76%,#1b003378),linear-gradient(0deg,#31146160,transparent 28%);box-shadow:inset 0 0 30px #150d4630}
+.portrait-stage .code{left:6%;top:15%;background:linear-gradient(135deg,#694ca2,#36166f 85%)}
+.portrait-stage .net{left:10%;right:auto;bottom:12%;background:linear-gradient(145deg,#6a40aa,#281452);--roll:-10deg;--angle:22deg}
+.portrait-stage .youtube{right:1%;top:23%}
+.wa-icon,.brand-icon{display:block;width:100%;height:100%;background:currentColor;mask:var(--mark) no-repeat center/contain;-webkit-mask:var(--mark) no-repeat center/contain}
+.wa-icon{--mark:url(/marks/whatsapp.svg);width:32px;height:32px}
+
+/* Three.js loads at the stack. Rotation is rendered on demand. */
+.stack{background:radial-gradient(ellipse 38% 64% at 74% 50%,#813cff31,transparent)}
+.stack-layout,.review-layout{display:grid;align-items:center}
+.toolkit{display:grid;padding:0;list-style:none;margin:0}
+.toolkit li{display:flex;align-items:center;min-width:0;border-bottom:1px solid var(--line);animation:appear .25s ease-out}
+.tech-icon{display:grid;place-items:center;flex:none;color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,transparent);border:1px solid color-mix(in srgb,var(--brand) 20%,transparent)}
+.toolkit strong,.toolkit small{display:block}
+.toolkit strong{letter-spacing:-.03em}
+.toolkit small{line-height:1.45;margin-top:4px;color:var(--body)}
+.desk-area{position:relative;min-width:0}
+.desk-poster{aspect-ratio:1/.84;padding-bottom:48px;box-sizing:content-box}
+.desk-poster img{display:block;width:100%;height:auto}
+.stack:has(.expanded){z-index:60}
+.stack .expanded{color:#f9f8ff}
+
+/* Testimonials and WhatsApp drafts */
+.testimonials{background:radial-gradient(ellipse 40% 75% at 71% 52%,#7022df22,transparent)}
+.testimonials .btn svg{width:20px}
+.quote-art{display:grid;place-items:center;isolation:isolate;perspective:850px}
+.quote-art:before,.quote-art:after{content:"";position:absolute;width:76%;height:50%;border-radius:50%;transform:rotate(-19deg);border:1px solid #ab76ff6e}
+.quote-art:after{transform:rotate(15deg);z-index:-1}
+.quote-art div{aspect-ratio:1.18;position:relative;background:linear-gradient(140deg,#b282ff,#7136da 60%,#51279a);border-radius:28%;box-shadow:inset 3px 4px 12px #f3ddff70,-6px 9px 0 #3e2178,-7px 11px 0 #b679ff,0 16px 50px #6524bf59;display:grid;place-items:center;transform:rotateY(-19deg) rotateX(12deg) rotateZ(-9deg);z-index:1;animation:drift 5.5s ease-in-out infinite}
+.quote-art svg{color:#fff;width:48%;height:auto;fill:currentColor;filter:drop-shadow(0 5px 0 #46198966)}
+.quotes figure{margin:0;animation:appear .28s ease}
+.quotes figure svg{color:var(--violet);width:36px;height:36px}
+.quotes blockquote{margin:18px 0 25px;font:500 clamp(1.26rem,2vw,2rem)/1.48 var(--title);letter-spacing:-.025em;overflow-wrap:anywhere}
+.quotes figcaption{font-size:1.05rem;font-weight:650}
+.quotes figcaption small{display:block;color:var(--body);font-size:.95rem;margin-top:3px;font-weight:500}
+.quote-index{margin-top:15px;display:flex}
+.quote-index button{width:31px;height:38px;display:grid;place-items:center}
+.quote-index i{display:block;height:9px;width:9px;background:var(--body);border-radius:10px}
+.quote-index [aria-pressed=true] i{background:var(--violet);width:24px}
+.feedback{color:var(--ink);background:var(--panel);width:min(92vw,530px);max-height:92dvh;overflow:auto;border:1px solid #ae84ff57;padding:0;border-radius:23px;box-shadow:0 15px 100px #06021288}
+.feedback[open]{animation:appear .23s ease-out}
+.feedback::backdrop{background:#060516b5;backdrop-filter:blur(7px)}
+body:has(dialog[open]){overflow:hidden}
+.feedback-inner{padding:clamp(22px,3vw,39px)}
+.close-feedback{position:absolute;top:17px;right:17px;padding:7px;display:grid;place-items:center;border-radius:12px}
+.close-feedback:hover{background:var(--wash)}
+.feedback-inner h3{margin:0 35px 26px 0}
+.feedback label{display:block;font-size:.965rem;font-weight:600;margin:16px 0 8px}
+.feedback input:not([type=checkbox]),.feedback textarea{background:var(--bg);width:100%;color:var(--ink);border:1px solid #9f8fb758;font:inherit;font-size:1rem;border-radius:9px;padding:12px 15px;resize:vertical}
+.feedback input:focus-visible,.feedback textarea:focus-visible{outline:2px solid var(--focus)}
+.feedback label.permission{display:flex;align-items:flex-start;gap:10px;font-size:.9rem}
+.permission input{width:17px;height:17px;accent-color:#7e44ea;flex:none}
+.feedback p{font-size:.875rem;line-height:1.55;margin:15px 0}
+.feedback .btn{margin:20px 0 0;cursor:pointer}
+.feedback .btn[aria-disabled=true]{cursor:default;pointer-events:none;opacity:.55}
+.feedback .wa-icon{width:21px;height:21px}
+
+/* Light mode keeps the colour contrasts in each section, including form controls. */
+[data-theme=light]{color-scheme:light;--line:#31205224;--surface:#fff;--panel:#fbfaff;--body:#514c66;--lavender:#6a37bd;--violet:#6c2fc7;--focus:#6429bc}
+[data-theme=light] .space{background:radial-gradient(ellipse at 76% 51%,#cebeffb5,transparent 56%),linear-gradient(120deg,#fcfcff,#f5f1ff)}
+[data-theme=light] .stars i{background:#9656d3;opacity:.22!important;box-shadow:none}
+[data-theme=light] .aura{opacity:.57}
+[data-theme=light] .satellite{color:#8655e4}
+[data-theme=light] .portrait-edge{box-shadow:0 15px 48px #8052cc3a}
+[data-theme=light] .photo{border-color:#efe6ff}
+[data-theme=light] .theme-toggle{border-color:#744ab45c}
+[data-theme=light] .theme-toggle svg:first-of-type{color:#594575}
+[data-theme=light] header.solid{background:#faf8ffed}
+[data-theme=light] :is(nav a,.hello,.location,.scroll,p,.intro p,.choices button,footer .wrap,.studio:not(.expanded) .tools){color:var(--body)}
+[data-theme=light] :is(nav a[aria-current],nav a:hover,.scroll:hover,footer a:hover,.skill.active button,.skill button:hover,.category,.eyebrow){color:var(--violet)}
+[data-theme=light] :is(.resume,.btn.secondary,.choices button){background:#ffffff99;border-color:#7953af63;color:#3c2760}
+[data-theme=light] :is(.btn.secondary:hover,.resume:hover,.choices button:hover,.choices button[aria-pressed=true]){background:#efe4ff;border-color:#784dc6;color:#4d228c}
+[data-theme=light] :is(.hello,.location,.scroll,.resume,.studio:not(.expanded) .tools) svg{color:var(--violet)}
+[data-theme=light] .location span{background:#4237594a}
+[data-theme=light] .role span:first-child{background-image:linear-gradient(100deg,#5e37cf,#8d30be)}
+[data-theme=light] .role i,[data-theme=light] nav a:after{background:#8748db}
+[data-theme=light] :is(h1,h2) span{color:#8041df}
+[data-theme=light] :is(.about,.academy,.testimonials){background:radial-gradient(ellipse 75% 100% at 87% 40%,#dbcaff50,transparent),#fff}
+[data-theme=light] :is(.tags span,.skill small){color:#5b328c;border-color:#b087e24d}
+[data-theme=light] .app-frame{color:#fcfaff}
+[data-theme=light] .tech-icon{color:color-mix(in srgb,var(--brand) 78%,#20112c)}
+[data-theme=light] .shadow{opacity:.29}
+[data-theme=light] .model:before{opacity:.62}
+[data-theme=light] .studio:not(.expanded) .tools button:hover{background:#7755bb1a}
+[data-theme=light] .quote-art:before,[data-theme=light] .quote-art:after{border-color:#6b38b577}
+
+.hero.offscreen :is(.satellite,.floatkey,.halo-field i,.stars i,.scroll svg,.role i){animation-play-state:paused}
